@@ -54,7 +54,7 @@ export function words(str: string, pattern?: RegExp | string): string[] {
   return (
     str.match(
       // Stryker disable next-line Regex: equivalent mutant - [a-z]+ vs [a-z] in lookahead produces same result
-      /[A-Z]{2,}(?=[A-Z][a-z]+|\b)|[A-Z]?[a-z]+|[A-Z]+|[0-9]+/g
+      /(?:\p{Lu}\p{M}*|\p{Lt}\p{M}*){2,}(?=(?:\p{Lu}\p{M}*|\p{Lt}\p{M}*)(?:\p{Ll}\p{M}*|[\p{Lo}\p{Lm}]\p{M}*)|[^\p{L}\p{M}\p{N}_]|$)|(?:\p{Lu}\p{M}*|\p{Lt}\p{M}*)?(?:\p{Ll}\p{M}*|[\p{Lo}\p{Lm}]\p{M}*)+|(?:\p{Lu}\p{M}*|\p{Lt}\p{M}*)+|[0-9]+/gu
     ) ?? []
   );
 }
