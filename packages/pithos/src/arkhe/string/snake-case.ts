@@ -5,7 +5,7 @@
  * @internal
  */
 const WORD_PATTERN =
-  /[A-Z]{2,}(?=[A-Z][a-z]|[0-9]|[^a-zA-Z0-9]|$)|[A-Z]?[a-z]+[0-9]*|[A-Z]+|[0-9]+/g;
+  /(?:\p{Lu}\p{M}*|\p{Lt}\p{M}*){2,}(?=(?:\p{Lu}\p{M}*|\p{Lt}\p{M}*)(?:\p{Ll}\p{M}*|[\p{Lo}\p{Lm}]\p{M}*)|[0-9]|[^\p{L}\p{M}0-9]|$)|(?:\p{Lu}\p{M}*|\p{Lt}\p{M}*)?(?:\p{Ll}\p{M}*|[\p{Lo}\p{Lm}]\p{M}*)+[0-9]*|(?:\p{Lu}\p{M}*|\p{Lt}\p{M}*)+|[0-9]+/gu;
 
 /**
  * Converts a string to snake_case.
